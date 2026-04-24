@@ -1,0 +1,119 @@
+/* Variabel Warna Tema Gelap */
+:root {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-bg: #2c2c2c;
+    --hover-overlay: rgba(0, 0, 0, 0.5);
+}
+
+/* Animasi Scroll Smooth */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(18, 18, 18, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333;
+    backdrop-filter: blur(5px);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+main {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* * CSS Masonry Layout 
+ * Menggunakan column-count untuk membuat efek Pinterest yang responsif
+ */
+.masonry-grid {
+    column-count: 5;
+    column-gap: 15px;
+}
+
+/* Responsivitas untuk layar yang lebih kecil */
+@media (max-width: 1200px) { .masonry-grid { column-count: 4; } }
+@media (max-width: 992px) { .masonry-grid { column-count: 3; } }
+@media (max-width: 768px) { .masonry-grid { column-count: 2; } }
+@media (max-width: 480px) { .masonry-grid { column-count: 1; } }
+
+/* Styling Kartu Gambar */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    break-inside: avoid; /* Mencegah gambar terpotong di antara kolom */
+    position: relative;
+    cursor: zoom-in;
+}
+
+.card img {
+    width: 100%;
+    display: block;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+
+/* Efek Hover (Overlay dan Tombol) */
+.card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--hover-overlay);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.card:hover .overlay {
+    opacity: 1;
+}
+
+/* Tombol ala Pinterest */
+.save-btn {
+    background-color: #e60023;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.card:hover .save-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.save-btn:hover {
+    background-color: #ad081b;
+}
